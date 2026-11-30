@@ -120,18 +120,25 @@ The visitor spawns at the entrance facing the **About Me** counter, with the res
 - **Data source:** fetched at build time (see §6.4), so the site never depends on GitHub being reachable at runtime.
 
 #### Hobbies — Chill Corner
-| Hobby | Prop |
-|---|---|
-| Music | A jukebox (optionally plays a short loop when the visitor opts in) |
-| Video games | A couch facing a TV with a retro console |
-| Electronics / Maker | A workbench with an opened arcade cabinet showing circuit boards — ties to the Electronic Engineering background |
-| Reading | A small bookshelf with an armchair |
+| Hobby | Prop | Personal content |
+|---|---|---|
+| Video games | A couch facing a TV with a retro console, plus a shelf of game boxes | Favorite sagas: Pokémon, The Legend of Zelda, Burnout, GTA, Guitar Hero, Halo |
+| Music | A jukebox whose "record list" shows favorite artists (optionally plays a short original loop when the visitor opts in) | Daft Punk, David Guetta, Michael Jackson, Iron Maiden, Eminem, and more |
+| Reading | A small bookshelf with an armchair; book spines show favorite authors | Stephen King, Mario Mendoza, Mario Benedetti, and more |
+| Electronics / Maker | A workbench with an opened arcade cabinet showing circuit boards — ties to the Electronic Engineering background | Maker projects (details pending) |
 
-Each prop opens a short, personal text (favorite games, music, books, maker projects).
+Each prop opens a short, personal text panel.
+
+Theme ideas that tie the props to the favorites, using **original low-poly art** (see IP note below):
+- Video games: a small plastic guitar controller leaning on the couch (Guitar Hero), a "capsule ball" on the shelf (Pokémon), a toy racing car (Burnout).
+- Music: jukebox lights pulse in sync with the hall's neon; a helmet-shaped silhouette on top of the jukebox as a nod to Daft Punk.
+- Reading: a red balloon tied to the armchair as a nod to Stephen King.
+
+> **IP note:** franchise names and artist/author names are mentioned as text only. Official logos, characters, album covers, book covers, and copyrighted music are **not** used in the scene; all props are original stylized models, and any audio is royalty-free or original.
 
 #### Contact — "CONTINUE? INSERT COIN"
 - **Metaphor:** the classic continue screen, on a cabinet next to the exit.
-- **Content:** contact form, email, LinkedIn link.
+- **Content:** contact form, email, and LinkedIn link ([linkedin.com/in/haroldypachecog](https://www.linkedin.com/in/haroldypachecog/)), plus a GitHub link ([github.com/H4P0](https://github.com/H4P0)).
 - The form uses a hosted form service (see §6.6) with anti-spam protection; no phone number is shown anywhere.
 
 ### 4.3 Interaction model
@@ -248,7 +255,9 @@ interface Profile {
 
 ### 6.4 GitHub pinned repositories
 
-- The REST API does not expose pinned repositories, so the build script uses the **GraphQL API** (`user(login) { pinnedItems(first: 6, types: REPOSITORY) { … } }`).
+- GitHub user: **[H4P0](https://github.com/H4P0)**.
+- The REST API does not expose pinned repositories, so the build script uses the **GraphQL API** (`user(login: "H4P0") { pinnedItems(first: 6, types: REPOSITORY) { … } }`).
+- As of 2026-11-30 the profile has **no pinned repositories**. Until some are pinned, the script falls back to the most recently updated public, non-fork repositories, and the zone shows a "COMING SOON" cartridge for empty slots.
 - Requires a read-only `GITHUB_TOKEN` provided as a **build environment variable** (never committed, never shipped to the browser).
 - Output: `src/content/projects.generated.json`. If the fetch fails, the build keeps the last committed JSON so the site never breaks.
 
@@ -318,10 +327,12 @@ Techniques: device-pixel-ratio clamp (≤ 2), compressed GLB, lazy-loading of no
 
 ## 9. Open inputs needed from Harold
 
-- [ ] GitHub username (and pin the repositories to showcase).
-- [ ] LinkedIn profile URL.
-- [ ] Custom domain name.
-- [ ] Hobby details: favorite games, music, books, maker projects.
+- [x] GitHub username: `H4P0`.
+- [ ] Pin the repositories to showcase on the GitHub profile (currently none pinned).
+- [x] LinkedIn profile URL: `https://www.linkedin.com/in/haroldypachecog/`.
+- [ ] Custom domain name — **deferred**; development and Netlify previews proceed without it.
+- [x] Favorite game sagas, music artists, and authors.
+- [ ] Maker / electronics project details for the workbench panel.
 - [ ] Review of the English translation of the content.
 - [ ] Optional: photo or references for a future custom avatar.
 
