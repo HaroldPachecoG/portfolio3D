@@ -28,5 +28,40 @@
   "controls": {
     "hint": "WASD / flechas para moverte · E para interactuar",
     "joystick": "Joystick de movimiento"
+  },
+  "arcade": {
+    "level": "NIVEL",
+    "nowPlaying": "JUGANDO AHORA",
+    "pressStart": "PRESIONA START",
+    "comingSoon": "PRÓXIMAMENTE",
+    "jukebox": "ROCKOLA",
+    "class": "CLASE",
+    "spec": "ESPEC",
+    "lvl": "NIV",
+    "base": "BASE"
+  },
+  "panel": {
+    "close": "Cerrar",
+    "class": "Clase",
+    "specialty": "Especialidad",
+    "level": "Nivel",
+    "base": "Base",
+    "languages": "Idiomas",
+    "education": "Educación",
+    "focus": "Enfoque",
+    "controls": "Controles",
+    "highlights": "Logros",
+    "stack": "Tecnologías",
+    "present": "Actualidad",
+    "favorites": "Favoritos",
+    "contactTitle": "Hablemos",
+    "contactIntro": "¿Quieres trabajar conmigo o solo saludar? Escríbeme por cualquiera de estos canales.",
+    "email": "Correo",
+    "comingSoonText": "Este espacio espera un proyecto. Pronto aparecerán aquí mis repositorios destacados de GitHub.",
+    "viewGithub": "Ver mi perfil de GitHub",
+    "repository": "Repositorio",
+    "liveDemo": "Demo en vivo",
+    "stars": "Estrellas",
+    "mainLanguages": "Lenguajes"
   }
 }

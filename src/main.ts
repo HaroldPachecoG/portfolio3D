@@ -7,12 +7,15 @@ import { i18n } from './i18n';
 import { createCharacter } from './player/character';
 import { createPlayerController, headingTowards } from './player/controller';
 import { createFollowCamera } from './player/followCamera';
+import { createPrompt, type Interactable, selectNearest } from './interaction/proximity';
 import { createLoader } from './ui/loader';
+import { createPanel } from './ui/panel';
 import { ColliderSet, hallColliders } from './world/colliders';
 import { getZone, SPAWN, ZONES } from './world/layout';
 import { buildLighting } from './world/lighting';
 import { buildRoom } from './world/room';
 import { buildSignage } from './world/signage';
+import { buildZones } from './world/zones';
 
 /** Yields to the browser so the loader can paint between build stages. */
 function nextFrame(): Promise<void> {
@@ -54,6 +57,8 @@ async function main(): Promise<void> {
   await nextFrame();
 
   scene.add(buildSignage(ZONES, i18n).group);
+  const zones = buildZones({ colliders, i18n });
+  scene.add(zones.group);
   loader.setProgress(0.75);
   await nextFrame();
 
@@ -69,6 +74,21 @@ async function main(): Promise<void> {
   const follow = createFollowCamera(camera, canvas, { yaw: heading, reducedMotion });
   follow.snap(player.position);
   const input = createInput(app, i18n);
+
+  // Proximity prompt + overlay panel; player input and camera drag pause while a panel is open.
+  let target: Interactable | null = null;
+  const interact = (): void => {
+    if (target && !panel.isOpen) panel.open(target.open());
+  };
+  const prompt = createPrompt(app, i18n, { touch: input.touch, onActivate: interact });
+  const panel = createPanel(app, i18n, {
+    onOpenChange: (open) => {
+      input.setEnabled(!open);
+      follow.setEnabled(!open);
+      prompt.show(open ? null : target);
+    },
+  });
+  input.onInteract(interact);
   loader.setProgress(0.9);
   await nextFrame();
 
@@ -77,6 +97,8 @@ async function main(): Promise<void> {
     (delta) => {
       player.update(delta, input.getIntent(), follow.yaw);
       follow.update(delta, player.position);
+      target = selectNearest(zones.interactables, player.position);
+      prompt.show(panel.isOpen ? null : target);
     },
     () => renderer.render(scene, camera),
   );

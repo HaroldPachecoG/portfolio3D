@@ -135,6 +135,220 @@ body {
   box-shadow: 0 0 12px var(--magenta);
 }
 
+/* Proximity prompt ("Press E" / "Tap"), a real button so it can be tapped */
+.prompt {
+  position: absolute;
+  left: 50%;
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.7rem 1.1rem;
+  border: 3px solid var(--yellow);
+  background: rgb(13 5 24 / 0.85);
+  color: var(--text);
+  font: 600 1rem/1.2 var(--font-body);
+  box-shadow: 0 0 16px rgb(255 212 0 / 0.35);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.prompt[hidden] {
+  display: none;
+}
+
+/* Keep the prompt clear of the touch joystick in the bottom-left corner. */
+@media (pointer: coarse) {
+  .prompt {
+    bottom: calc(max(1.25rem, env(safe-area-inset-bottom)) + 140px);
+  }
+}
+
+.prompt__action {
+  flex: none;
+  padding: 0.3rem 0.45rem;
+  background: var(--yellow);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+}
+
+.prompt__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prompt:focus-visible,
+.panel__close:focus-visible,
+.panel a:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* Overlay panel (accessible dialog) */
+.panel-backdrop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgb(10 3 20 / 0.6);
+  pointer-events: auto;
+}
+
+.panel-backdrop[hidden] {
+  display: none;
+}
+
+.panel {
+  width: min(40rem, 100%);
+  max-height: min(85vh, 48rem);
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem 1.5rem;
+  border: 3px solid var(--magenta);
+  background: #170a29;
+  box-shadow:
+    0 0 24px rgb(255 43 214 / 0.35),
+    6px 6px 0 var(--cyan);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.panel:focus {
+  outline: none;
+}
+
+.panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.panel__kicker {
+  margin: 0 0 0.5rem;
+  color: var(--cyan);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+}
+
+.panel__title {
+  margin: 0;
+  color: var(--yellow);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 4vw, 1.4rem);
+  line-height: 1.35;
+}
+
+.panel__close {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--magenta);
+  background: transparent;
+  color: var(--text);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.panel__close:hover {
+  background: var(--magenta);
+}
+
+.panel__body p {
+  margin: 0 0 0.8rem;
+}
+
+.panel__meta {
+  color: #cdbdf0;
+  font-weight: 600;
+}
+
+.panel__section {
+  margin-top: 1rem;
+}
+
+.panel__section h3 {
+  margin: 0 0 0.5rem;
+  color: var(--cyan);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.panel__list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.panel__links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel__links li + li {
+  margin-top: 0.4rem;
+}
+
+.panel a {
+  color: var(--cyan);
+  overflow-wrap: anywhere;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgb(34 230 255 / 0.6);
+  background: rgb(34 230 255 / 0.08);
+  font-size: 0.9rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.stats dt {
+  color: var(--magenta);
+  font-weight: 700;
+}
+
+.stats dd {
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .panel {
+    padding: 1rem;
+  }
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  .stats dd {
+    margin-bottom: 0.4rem;
+  }
+}
+
 @keyframes loader-blink {
   to {
     visibility: hidden;

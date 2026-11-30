@@ -58,6 +58,9 @@ export function getNeonMaterial(color: number): MeshBasicMaterial {
 /** Unlit material that colors each vertex (one draw call for many differently colored parts). */
 export const vertexColorNeon = new MeshBasicMaterial({ vertexColors: true });
 
+/** White flat-shaded material for InstancedMesh props tinted per instance via `setColorAt`. */
+export const instanceTintMaterial = new MeshLambertMaterial({ color: 0xffffff, flatShading: true });
+
 /** Draws the dark-purple carpet tile with a simple space pattern (stars, planets, squiggles). */
 function drawCarpetTile(size: number): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
@@ -107,7 +110,12 @@ export function getCarpetMaterial(repeatX: number, repeatY: number): MeshLambert
 
 /** Disposes every cached material (used when tearing down the scene). */
 export function disposeMaterials(): void {
-  const all: Material[] = [...solidCache.values(), ...neonCache.values(), vertexColorNeon];
+  const all: Material[] = [
+    ...solidCache.values(),
+    ...neonCache.values(),
+    vertexColorNeon,
+    instanceTintMaterial,
+  ];
   for (const material of all) material.dispose();
   carpetMaterial?.map?.dispose();
   carpetMaterial?.dispose();
