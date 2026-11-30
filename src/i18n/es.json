@@ -17,7 +17,11 @@
     "recruiterMode": "Modo reclutador",
     "sound": "Sonido",
     "soundOn": "Sonido activado",
-    "soundOff": "Sonido silenciado"
+    "soundOff": "Sonido silenciado",
+    "menu": "Menú del juego",
+    "minimap": "Mapa del salón",
+    "travelTo": "Viajar a",
+    "closeMenu": "Cerrar menú"
   },
   "loader": {
     "insertCoin": "INSERTA UNA MONEDA",
@@ -63,5 +67,36 @@
     "liveDemo": "Demo en vivo",
     "stars": "Estrellas",
     "mainLanguages": "Lenguajes"
+  },
+  "recruiter": {
+    "title": "Modo reclutador",
+    "back": "Volver a la vista 3D",
+    "noWebgl": "La vista 3D no está disponible en este dispositivo, así que aquí tienes el perfil completo.",
+    "about": "Sobre mí",
+    "experience": "Experiencia",
+    "skills": "Habilidades",
+    "projects": "Proyectos",
+    "hobbies": "Pasatiempos",
+    "contact": "Contacto"
+  },
+  "form": {
+    "title": "Envíame un mensaje",
+    "name": "Nombre",
+    "email": "Correo",
+    "message": "Mensaje",
+    "send": "Enviar mensaje",
+    "sending": "Enviando…",
+    "success": "¡Gracias! Tu mensaje fue enviado. Te responderé pronto.",
+    "error": "No se pudo enviar el mensaje. Inténtalo más tarde o usa los enlaces de arriba.",
+    "honeypot": "Deja este campo vacío",
+    "errors": {
+      "required": "Este campo es obligatorio.",
+      "email": "Escribe un correo válido.",
+      "tooLong": "Este texto es demasiado largo."
+    }
+  },
+  "meta": {
+    "title": "Harold Pacheco · Portafolio Arcade",
+    "description": "Harold Pacheco, Desarrollador Fullstack Senior (.NET y Angular). Recorre un portafolio 3D interactivo con forma de salón arcade o abre la versión para reclutadores."
   }
 }

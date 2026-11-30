@@ -1,5 +1,6 @@
 import { profile } from '../../content/profile';
-import { externalLink, h } from '../../ui/dom';
+import { type ContactForm, createContactForm } from '../../ui/contactForm';
+import { externalLink, h, section } from '../../ui/dom';
 import type { PanelContent } from '../../ui/panel';
 import { getMaterial, getNeonMaterial, PALETTE } from '../materials';
 import { addCabinet } from './cabinet';
@@ -10,37 +11,47 @@ const CABINET_X = -2.2;
 const CABINET_Z = -2.6;
 const SCALE = 1.2;
 
+/**
+ * A fresh form per opening, created on first render (so building the panel content needs no
+ * DOM) and reused across language changes so typed text survives.
+ */
 function contactPanel(): PanelContent {
   const { email, linkedin, github } = profile.contact;
-  return ({ t }) => ({
-    kicker: t('zones.contact'),
-    title: t('panel.contactTitle'),
-    body: [
-      h('p', {}, t('panel.contactIntro')),
-      h(
-        'ul',
-        { className: 'panel__links' },
+  let form: ContactForm | null = null;
+  return ({ t }) => {
+    form ??= createContactForm();
+    form.localize(t);
+    return {
+      kicker: t('zones.contact'),
+      title: t('panel.contactTitle'),
+      body: [
+        h('p', {}, t('panel.contactIntro')),
         h(
-          'li',
-          {},
-          h('span', {}, `${t('panel.email')}: `),
-          h('a', { href: `mailto:${email}` }, email),
+          'ul',
+          { className: 'panel__links' },
+          h(
+            'li',
+            {},
+            h('span', {}, `${t('panel.email')}: `),
+            h('a', { href: `mailto:${email}` }, email),
+          ),
+          h(
+            'li',
+            {},
+            h('span', {}, 'LinkedIn: '),
+            externalLink(linkedin, linkedin.replace(/^https:\/\/(www\.)?/, '')),
+          ),
+          h(
+            'li',
+            {},
+            h('span', {}, 'GitHub: '),
+            externalLink(github, github.replace(/^https:\/\//, '')),
+          ),
         ),
-        h(
-          'li',
-          {},
-          h('span', {}, 'LinkedIn: '),
-          externalLink(linkedin, linkedin.replace(/^https:\/\/(www\.)?/, '')),
-        ),
-        h(
-          'li',
-          {},
-          h('span', {}, 'GitHub: '),
-          externalLink(github, github.replace(/^https:\/\//, '')),
-        ),
-      ),
-    ],
-  });
+        section(t('form.title'), form.element),
+      ],
+    };
+  };
 }
 
 /** Contact: the "CONTINUE? INSERT COIN" cabinet next to the exit, plus a coin changer. */

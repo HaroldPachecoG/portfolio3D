@@ -3,16 +3,74 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harold Pacheco · Arcade Portfolio</title>
     <meta
       name="description"
-      content="Harold Pacheco — Senior Fullstack Developer (.NET & Angular). Interactive 3D arcade-hall portfolio."
+      content="Harold Pacheco, Senior Fullstack Developer (.NET & Angular). Walk through an interactive 3D arcade-hall portfolio or open the recruiter-friendly version."
     />
     <meta name="theme-color" content="#1a0b2e" />
-    <title>Harold Pacheco · Arcade Portfolio</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Social cards. The Netlify build rewrites /og-image.png to an absolute URL (vite.config.ts). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Harold Pacheco" />
+    <meta property="og:title" content="Harold Pacheco · Arcade Portfolio" />
+    <meta
+      property="og:description"
+      content="Senior Fullstack Developer (.NET & Angular). An interactive 3D arcade-hall portfolio with a recruiter-friendly mode."
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Harold Pacheco, Senior Fullstack Developer, in neon arcade lettering"
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="es_CO" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Harold Pacheco · Arcade Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Senior Fullstack Developer (.NET & Angular). An interactive 3D arcade-hall portfolio with a recruiter-friendly mode."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
   </head>
   <body>
     <canvas id="scene" aria-label="3D arcade hall"></canvas>
     <div id="app"></div>
+
+    <noscript>
+      <main class="noscript">
+        <h1>Harold Pacheco</h1>
+        <p>Senior Fullstack Developer · .NET &amp; Angular · Bogotá, Colombia</p>
+        <p>
+          This portfolio is an interactive 3D arcade hall and needs JavaScript. You can still reach
+          me here:
+        </p>
+        <ul>
+          <li>
+            <a href="https://www.linkedin.com/in/haroldypachecog/" rel="noopener noreferrer"
+              >LinkedIn</a
+            >
+          </li>
+          <li><a href="https://github.com/H4P0" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="mailto:haroldypachecog@gmail.com">haroldypachecog@gmail.com</a></li>
+        </ul>
+      </main>
+    </noscript>
+
+    <!--
+      Static copy of the contact form so Netlify Forms registers it at deploy time.
+      The visible form (src/ui/contactForm.ts) posts the same fields with AJAX.
+    -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="bot-field" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+    </form>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

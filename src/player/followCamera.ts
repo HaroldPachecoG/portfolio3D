@@ -44,6 +44,8 @@ export interface FollowCamera {
   update(deltaSeconds: number, target: Readonly<Vec2>): void;
   /** Jumps to the resting position for `target` without smoothing. */
   snap(target: Readonly<Vec2>): void;
+  /** Turns the camera to a new heading (teleports); call `snap` afterwards. */
+  setYaw(yaw: number): void;
   /** Enables or disables pointer-drag orbiting (e.g. while a panel is open). */
   setEnabled(enabled: boolean): void;
   dispose(): void;
@@ -105,6 +107,10 @@ export function createFollowCamera(
     },
     snap(target) {
       place(target, 1);
+    },
+    setYaw(value) {
+      yaw = value;
+      drag = null;
     },
     setEnabled(value) {
       enabled = value;

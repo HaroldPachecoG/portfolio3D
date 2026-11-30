@@ -78,3 +78,22 @@ export function zoneBounds(z: ZoneDef): { minX: number; maxX: number; minZ: numb
     maxZ: z.center.z + z.size.d / 2,
   };
 }
+
+/** Distance between a zone's aisle-side edge and its go-to-zone entry point. */
+const ENTRY_GAP = 1;
+
+/**
+ * Go-to-zone teleport target (PROPOSAL §4.4): a spot in the central aisle just outside the
+ * zone's aisle-facing edge, with a heading that faces the zone center.
+ */
+export function zoneEntry(zone: ZoneDef): { position: Vec2; heading: number } {
+  const towardsAisle = zone.center.x < 0 ? 1 : -1;
+  const position = {
+    x: zone.center.x + towardsAisle * (zone.size.w / 2 + ENTRY_GAP),
+    z: zone.center.z,
+  };
+  return {
+    position,
+    heading: Math.atan2(zone.center.x - position.x, zone.center.z - position.z),
+  };
+}
