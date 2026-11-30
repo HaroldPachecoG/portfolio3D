@@ -19,6 +19,14 @@ export const PALETTE = {
   trim: 0x140821,
   signBoard: 0x0d0518,
   metal: 0x5a4a78,
+  // Avatar and furniture tones.
+  skin: 0xc98c5f,
+  hair: 0x2a1a12,
+  denim: 0x2e3f8f,
+  wood: 0x7a4a2a,
+  white: 0xf4ecff,
+  red: 0xe8323c,
+  green: 0x2fae5a,
 } as const;
 
 export type PaletteKey = keyof typeof PALETTE;

@@ -26,6 +26,7 @@
     "player": "PLAYER 1"
   },
   "controls": {
-    "hint": "WASD / arrows to move · E to interact"
+    "hint": "WASD / arrows to move · E to interact",
+    "joystick": "Movement joystick"
   }
 }
