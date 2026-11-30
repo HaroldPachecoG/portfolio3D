@@ -30,7 +30,16 @@ export default defineConfig({
   plugins: [absoluteSiteUrls()],
   build: {
     target: 'es2022',
-    chunkSizeWarningLimit: 800,
+    // three.js alone is ~550 kB minified (~140 kB gzip); app chunks stay far below this.
+    chunkSizeWarningLimit: 700,
+    rolldownOptions: {
+      output: {
+        // three.js in its own long-cached chunk, so app updates do not re-download it.
+        codeSplitting: {
+          groups: [{ name: 'three', test: /[\\/]node_modules[\\/]three[\\/]/ }],
+        },
+      },
+    },
   },
   test: {
     include: ['tests/**/*.test.ts'],
