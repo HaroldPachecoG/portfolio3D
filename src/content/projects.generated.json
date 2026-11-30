@@ -1,0 +1,59 @@
+{
+  "source": "recent",
+  "projects": [
+    {
+      "name": "soft-store",
+      "description": null,
+      "languages": [
+        "C#"
+      ],
+      "stars": 0,
+      "url": "https://github.com/H4P0/soft-store",
+      "homepage": null
+    },
+    {
+      "name": "portfolio",
+      "description": "This repo contains the code about my portfolio code skills",
+      "languages": [
+        "Astro",
+        "JavaScript"
+      ],
+      "stars": 0,
+      "url": "https://github.com/H4P0/portfolio",
+      "homepage": null
+    },
+    {
+      "name": "EmployeeApp",
+      "description": null,
+      "languages": [
+        "C#",
+        "Dockerfile"
+      ],
+      "stars": 0,
+      "url": "https://github.com/H4P0/EmployeeApp",
+      "homepage": null
+    },
+    {
+      "name": "inter-rapidisimo-ui",
+      "description": null,
+      "languages": [
+        "TypeScript",
+        "HTML",
+        "SCSS"
+      ],
+      "stars": 0,
+      "url": "https://github.com/H4P0/inter-rapidisimo-ui",
+      "homepage": null
+    },
+    {
+      "name": "InterRapidisimo.Students",
+      "description": null,
+      "languages": [
+        "C#"
+      ],
+      "stars": 0,
+      "url": "https://github.com/H4P0/InterRapidisimo.Students",
+      "homepage": null
+    }
+  ]
+}

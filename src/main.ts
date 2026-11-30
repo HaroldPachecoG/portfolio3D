@@ -3,6 +3,7 @@ import { Color, Fog, PerspectiveCamera, Scene } from 'three';
 import { createRenderer } from './core/renderer';
 import { createLoop } from './core/loop';
 import { createInput } from './core/input';
+import { projects } from './content/projects';
 import { i18n } from './i18n';
 import { createCharacter } from './player/character';
 import { createPlayerController, headingTowards } from './player/controller';
@@ -58,6 +59,7 @@ async function main(): Promise<void> {
 
   scene.add(buildSignage(ZONES, i18n).group);
   const zones = buildZones({ colliders, i18n });
+  zones.projects.setProjects(projects);
   scene.add(zones.group);
   loader.setProgress(0.75);
   await nextFrame();

@@ -1,4 +1,5 @@
 import { BoxGeometry } from 'three';
+import type { ProjectCard } from '../../content/github';
 import { profile } from '../../content/profile';
 import type { Interactable } from '../../interaction/proximity';
 import { chips, externalLink, h, section, stats } from '../../ui/dom';
@@ -6,15 +7,7 @@ import type { PanelContent } from '../../ui/panel';
 import { getMaterial, getNeonMaterial, instanceTintMaterial, PALETTE } from '../materials';
 import { drawScreen, drawText, type ZoneBuild, type ZoneContext, ZoneFrame } from './frame';
 
-/** One project shown on a cartridge (filled from GitHub data in T5). */
-export interface ProjectCard {
-  name: string;
-  description: string | null;
-  languages: string[];
-  stars: number;
-  url: string;
-  homepage: string | null;
-}
+export type { ProjectCard };
 
 export interface ProjectsZone extends ZoneBuild {
   /** Replaces the cartridges' projects; slots without a project show "COMING SOON". */
@@ -64,7 +57,10 @@ function projectPanel(project: ProjectCard): PanelContent {
   });
 }
 
-/** Projects: a wall of giant cartridges, one slot per project (placeholders until T5 data). */
+/**
+ * Projects: a wall of giant cartridges, one slot per GitHub project (`setProjects`).
+ * Slots without a project show "COMING SOON".
+ */
 export function buildProjectsZone(ctx: ZoneContext): ProjectsZone {
   const frame = new ZoneFrame(ctx);
   const t = (key: string): string => ctx.i18n.t(key);
