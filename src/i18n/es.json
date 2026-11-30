@@ -1,0 +1,31 @@
+{
+  "zones": {
+    "about": "Sobre mí",
+    "experience": "Salón de la Fama",
+    "skills": "Tecnologías",
+    "projects": "Proyectos",
+    "hobbies": "Rincón Chill",
+    "contact": "¿Continuar?"
+  },
+  "prompt": {
+    "interact": "Presiona E",
+    "tap": "Toca"
+  },
+  "hud": {
+    "language": "Idioma",
+    "goTo": "Ir a zona",
+    "recruiterMode": "Modo reclutador",
+    "sound": "Sonido",
+    "soundOn": "Sonido activado",
+    "soundOff": "Sonido silenciado"
+  },
+  "loader": {
+    "insertCoin": "INSERTA UNA MONEDA",
+    "loading": "Cargando",
+    "ready": "¡Listo!",
+    "player": "JUGADOR 1"
+  },
+  "controls": {
+    "hint": "WASD / flechas para moverte · E para interactuar"
+  }
+}

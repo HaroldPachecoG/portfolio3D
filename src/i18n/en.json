@@ -1,0 +1,31 @@
+{
+  "zones": {
+    "about": "About Me",
+    "experience": "Hall of Fame",
+    "skills": "Tech Stack",
+    "projects": "Projects",
+    "hobbies": "Chill Corner",
+    "contact": "Continue?"
+  },
+  "prompt": {
+    "interact": "Press E",
+    "tap": "Tap"
+  },
+  "hud": {
+    "language": "Language",
+    "goTo": "Go to zone",
+    "recruiterMode": "Recruiter mode",
+    "sound": "Sound",
+    "soundOn": "Sound on",
+    "soundOff": "Sound muted"
+  },
+  "loader": {
+    "insertCoin": "INSERT COIN",
+    "loading": "Loading",
+    "ready": "Ready!",
+    "player": "PLAYER 1"
+  },
+  "controls": {
+    "hint": "WASD / arrows to move · E to interact"
+  }
+}
