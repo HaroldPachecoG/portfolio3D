@@ -1,0 +1,27 @@
+# Netlify deploy configuration (PROPOSAL §6.6).
+# `npm run build` runs `prebuild` first, which fetches the GitHub projects. Set GITHUB_TOKEN
+# (read-only) as a build environment variable in the Netlify UI; never commit it.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Everything is self-hosted: scripts, styles, fonts and images come from this origin, and
+    # the contact form posts to "/" (Netlify Forms). GitHub data is fetched at build time only.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+# Vite fingerprints everything under /assets, so it can be cached forever.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

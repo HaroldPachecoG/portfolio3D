@@ -1,0 +1,102 @@
+{
+  "zones": {
+    "about": "Sobre mí",
+    "experience": "Salón de la Fama",
+    "skills": "Tecnologías",
+    "projects": "Proyectos",
+    "hobbies": "Rincón Chill",
+    "contact": "¿Continuar?"
+  },
+  "prompt": {
+    "interact": "Presiona E",
+    "tap": "Toca"
+  },
+  "hud": {
+    "language": "Idioma",
+    "goTo": "Ir a zona",
+    "recruiterMode": "Modo reclutador",
+    "sound": "Sonido",
+    "soundOn": "Sonido activado",
+    "soundOff": "Sonido silenciado",
+    "menu": "Menú del juego",
+    "minimap": "Mapa del salón",
+    "travelTo": "Viajar a",
+    "closeMenu": "Cerrar menú"
+  },
+  "loader": {
+    "insertCoin": "INSERTA UNA MONEDA",
+    "loading": "Cargando",
+    "ready": "¡Listo!",
+    "player": "JUGADOR 1"
+  },
+  "controls": {
+    "hint": "WASD / flechas para moverte · E para interactuar",
+    "joystick": "Joystick de movimiento"
+  },
+  "arcade": {
+    "level": "NIVEL",
+    "nowPlaying": "JUGANDO AHORA",
+    "pressStart": "PRESIONA START",
+    "comingSoon": "PRÓXIMAMENTE",
+    "jukebox": "ROCKOLA",
+    "class": "CLASE",
+    "spec": "ESPEC",
+    "lvl": "NIV",
+    "base": "BASE"
+  },
+  "panel": {
+    "close": "Cerrar",
+    "class": "Clase",
+    "specialty": "Especialidad",
+    "level": "Nivel",
+    "base": "Base",
+    "languages": "Idiomas",
+    "education": "Educación",
+    "focus": "Enfoque",
+    "controls": "Controles",
+    "highlights": "Logros",
+    "stack": "Tecnologías",
+    "present": "Actualidad",
+    "favorites": "Favoritos",
+    "contactTitle": "Hablemos",
+    "contactIntro": "¿Quieres trabajar conmigo o solo saludar? Escríbeme por cualquiera de estos canales.",
+    "email": "Correo",
+    "comingSoonText": "Este espacio espera un proyecto. Pronto aparecerán aquí mis repositorios destacados de GitHub.",
+    "viewGithub": "Ver mi perfil de GitHub",
+    "repository": "Repositorio",
+    "liveDemo": "Demo en vivo",
+    "stars": "Estrellas",
+    "mainLanguages": "Lenguajes"
+  },
+  "recruiter": {
+    "title": "Modo reclutador",
+    "back": "Volver a la vista 3D",
+    "noWebgl": "La vista 3D no está disponible en este dispositivo, así que aquí tienes el perfil completo.",
+    "about": "Sobre mí",
+    "experience": "Experiencia",
+    "skills": "Habilidades",
+    "projects": "Proyectos",
+    "hobbies": "Pasatiempos",
+    "contact": "Contacto"
+  },
+  "form": {
+    "title": "Envíame un mensaje",
+    "name": "Nombre",
+    "email": "Correo",
+    "message": "Mensaje",
+    "send": "Enviar mensaje",
+    "sending": "Enviando…",
+    "success": "¡Gracias! Tu mensaje fue enviado. Te responderé pronto.",
+    "error": "No se pudo enviar el mensaje. Inténtalo más tarde o usa los enlaces de arriba.",
+    "honeypot": "Deja este campo vacío",
+    "errors": {
+      "required": "Este campo es obligatorio.",
+      "email": "Escribe un correo válido.",
+      "tooLong": "Este texto es demasiado largo."
+    }
+  },
+  "meta": {
+    "title": "Harold Pacheco · Portafolio Arcade",
+    "description": "Harold Pacheco, Desarrollador Fullstack Senior (.NET y Angular). Recorre un portafolio 3D interactivo con forma de salón arcade o abre la versión para reclutadores."
+  }
+}

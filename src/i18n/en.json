@@ -1,0 +1,102 @@
+{
+  "zones": {
+    "about": "About Me",
+    "experience": "Hall of Fame",
+    "skills": "Tech Stack",
+    "projects": "Projects",
+    "hobbies": "Chill Corner",
+    "contact": "Continue?"
+  },
+  "prompt": {
+    "interact": "Press E",
+    "tap": "Tap"
+  },
+  "hud": {
+    "language": "Language",
+    "goTo": "Go to zone",
+    "recruiterMode": "Recruiter mode",
+    "sound": "Sound",
+    "soundOn": "Sound on",
+    "soundOff": "Sound muted",
+    "menu": "Game menu",
+    "minimap": "Hall map",
+    "travelTo": "Travel to",
+    "closeMenu": "Close menu"
+  },
+  "loader": {
+    "insertCoin": "INSERT COIN",
+    "loading": "Loading",
+    "ready": "Ready!",
+    "player": "PLAYER 1"
+  },
+  "controls": {
+    "hint": "WASD / arrows to move · E to interact",
+    "joystick": "Movement joystick"
+  },
+  "arcade": {
+    "level": "LEVEL",
+    "nowPlaying": "NOW PLAYING",
+    "pressStart": "PRESS START",
+    "comingSoon": "COMING SOON",
+    "jukebox": "JUKEBOX",
+    "class": "CLASS",
+    "spec": "SPEC",
+    "lvl": "LVL",
+    "base": "BASE"
+  },
+  "panel": {
+    "close": "Close",
+    "class": "Class",
+    "specialty": "Specialty",
+    "level": "Level",
+    "base": "Base",
+    "languages": "Languages",
+    "education": "Education",
+    "focus": "Focus",
+    "controls": "Controls",
+    "highlights": "Highlights",
+    "stack": "Stack",
+    "present": "Present",
+    "favorites": "Favorites",
+    "contactTitle": "Let's talk",
+    "contactIntro": "Want to work together or just say hi? Reach me through any of these channels.",
+    "email": "Email",
+    "comingSoonText": "This slot is waiting for a project. My featured GitHub repositories will appear here soon.",
+    "viewGithub": "See my GitHub profile",
+    "repository": "Repository",
+    "liveDemo": "Live demo",
+    "stars": "Stars",
+    "mainLanguages": "Languages"
+  },
+  "recruiter": {
+    "title": "Recruiter mode",
+    "back": "Back to 3D view",
+    "noWebgl": "The 3D view is not available on this device, so here is the full profile.",
+    "about": "About me",
+    "experience": "Experience",
+    "skills": "Skills",
+    "projects": "Projects",
+    "hobbies": "Hobbies",
+    "contact": "Contact"
+  },
+  "form": {
+    "title": "Send me a message",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "success": "Thanks! Your message was sent. I will get back to you soon.",
+    "error": "The message could not be sent. Please try again later or use the links above.",
+    "honeypot": "Leave this field empty",
+    "errors": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "tooLong": "This text is too long."
+    }
+  },
+  "meta": {
+    "title": "Harold Pacheco · Arcade Portfolio",
+    "description": "Harold Pacheco, Senior Fullstack Developer (.NET & Angular). Walk through an interactive 3D arcade-hall portfolio or open the recruiter-friendly version."
+  }
+}
